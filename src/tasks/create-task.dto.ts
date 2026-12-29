@@ -1,7 +1,7 @@
 import { IsEnum, IsNotEmpty, IsString } from "class-validator";
 import { TaskStatus } from "./tasks.model";
 
-export class createTaskDto {
+export class CreateTaskDto {
     @IsNotEmpty()
     @IsString()
     title: string;

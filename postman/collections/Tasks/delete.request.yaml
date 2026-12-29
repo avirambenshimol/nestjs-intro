@@ -1,0 +1,7 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/f9fa294d-603a-4257-ad42-e8e1c3cf2ef5"
+method: DELETE
+headers:
+  Content-Type: "{{contentType}}"
+order: 7000
