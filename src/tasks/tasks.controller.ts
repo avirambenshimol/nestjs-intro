@@ -14,7 +14,7 @@ import { TasksService } from './tasks.service';
 import type { ITask } from './tasks.model';
 import { CreateTaskDto } from './create-task.dto';
 import { FindOneParams } from './find-one.params';
-import { UpdateTaskStatusDto } from './update-task-status.dto';
+import { UpdateTaskDto } from './update-task.dto';
 
 @Controller('tasks')
 export class TasksController {
@@ -35,13 +35,13 @@ export class TasksController {
     return this.tasksService.create(createTaskDto);
   }
 
-  @Patch('/:id/status')
-  public updateTaskStatus(
-    @Param() parrams: FindOneParams,
-    @Body() updateTaskDto: UpdateTaskStatusDto,
+  @Patch('/:id')
+  public update(
+    @Param() params: FindOneParams,
+    @Body() updateTaskDto: UpdateTaskDto,
   ): ITask {
-    const task = this.findOneOrFail(parrams.id);
-    task.status = updateTaskDto.status
+    const task = this.findOneOrFail(params.id);
+    this.tasksService.updateTask(task, updateTaskDto)
     return task
   }
 
@@ -49,7 +49,7 @@ export class TasksController {
   @HttpCode(HttpStatus.NO_CONTENT)
   public deleteTask(@Param() params:FindOneParams){
     const task = this.findOneOrFail(params.id)
-    this.tasksService.deleteTask(task.id);
+    this.tasksService.deleteTask(task);
   }
 
   private findOneOrFail(id: string): ITask {

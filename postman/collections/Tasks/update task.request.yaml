@@ -1,6 +1,6 @@
 $kind: http-request
 description: ""
-url: "{{baseUrl}}/tasks/f9fa294d-603a-4257-ad42-e8e1c3cf2ef5/status"
+url: "{{baseUrl}}/tasks/6e7e0be1-a622-4d0e-b0f5-082ec5b4c8bb"
 method: PATCH
 headers:
   Content-Type: "{{contentType}}"
@@ -8,6 +8,7 @@ body:
   type: json
   content: |-
     {
-        "status": "IN_PROGRESS"
+        "status": "IN_PROGRESS",
+        "title": "new title"
     }
-order: 6000
+order: 8000

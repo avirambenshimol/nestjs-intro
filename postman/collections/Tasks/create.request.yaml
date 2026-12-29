@@ -9,8 +9,8 @@ body:
   type: json
   content: |-
     {
-        "title": "learning a second task",
-        "description": "a new fun little task",
+        "title": "learning a task",
+        "description": "a fun little task",
         "status": "OPEN"
     }
 order: 2000

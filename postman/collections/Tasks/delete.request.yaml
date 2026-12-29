@@ -1,7 +1,5 @@
 $kind: http-request
 description: ""
-url: "{{baseUrl}}/f9fa294d-603a-4257-ad42-e8e1c3cf2ef5"
+url: "{{baseUrl}}/tasks/ba4d0aeb-65a9-411a-971f-49f6bb944cdc"
 method: DELETE
-headers:
-  Content-Type: "{{contentType}}"
 order: 7000
