@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -15,6 +16,7 @@ import type { ITask } from './tasks.model';
 import { CreateTaskDto } from './create-task.dto';
 import { FindOneParams } from './find-one.params';
 import { UpdateTaskDto } from './update-task.dto';
+import { WrongTaskStatusException } from './exceptions/wrong-task-status.exception';
 
 @Controller('tasks')
 export class TasksController {
@@ -41,14 +43,23 @@ export class TasksController {
     @Body() updateTaskDto: UpdateTaskDto,
   ): ITask {
     const task = this.findOneOrFail(params.id);
-    this.tasksService.updateTask(task, updateTaskDto)
-    return task
+    try {
+      this.tasksService.updateTask(task, updateTaskDto);
+    } catch (error) {
+      if (error instanceof WrongTaskStatusException) {
+        throw new BadRequestException([error.message]);
+      }
+
+      throw error;
+    }
+
+    return task;
   }
 
   @Delete('/:id')
   @HttpCode(HttpStatus.NO_CONTENT)
-  public deleteTask(@Param() params:FindOneParams){
-    const task = this.findOneOrFail(params.id)
+  public deleteTask(@Param() params: FindOneParams) {
+    const task = this.findOneOrFail(params.id);
     this.tasksService.deleteTask(task);
   }
 
