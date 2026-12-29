@@ -1,0 +1,8 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/tasks/dc721203-cfef-4d2f-80ba-dffedf35ae4f"
+method: GET
+headers:
+  Accept: "{{contentType}}"
+  Content-Type: "{{contentType}}"
+order: 3000

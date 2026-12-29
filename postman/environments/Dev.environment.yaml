@@ -1,0 +1,6 @@
+name: Dev
+values:
+  - key: baseUrl
+    value: ''
+  - key: contentType
+    value: ''

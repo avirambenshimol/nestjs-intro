@@ -1,0 +1,8 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/tasks/23"
+method: GET
+headers:
+  Accept: "{{contentType}}"
+  Content-Type: "{{contentType}}"
+order: 5000

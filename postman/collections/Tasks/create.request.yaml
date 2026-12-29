@@ -1,0 +1,16 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/tasks"
+method: POST
+headers:
+  Accept: "{{contentType}}"
+  Content-Type: "{{contentType}}"
+body:
+  type: json
+  content: |-
+    {
+        "title": "new task",
+        "description": "fun little task",
+        "status": "OPEN"
+    }
+order: 2000
